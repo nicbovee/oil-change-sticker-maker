@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oil Change Sticker Maker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-dark: #1e2235;
+        --bg-card: #252a42;
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --accent: #38bdf8;
+        --accent-hover: #7dd3fc;
+        --border: #334155;
+        --radius: 12px;
+        --radius-sm: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          'Inter',
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: var(--bg-dark);
+        color: var(--text-primary);
+        min-height: 100vh;
+        padding: 24px;
+      }
+
+      @media print {
+        body {
+          background: #fff !important;
+          padding: 0 !important;
+        }
+        .no-print {
+          display: none !important;
+        }
+        .container,
+        .card {
+          background: transparent !important;
+          border: none !important;
+          box-shadow: none !important;
+        }
+        .sticker-container {
+          box-shadow: none !important;
+          border: none !important;
+          max-width: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          min-height: 100vh;
+          align-items: center;
+        }
+        .sticker-wrapper {
+          margin: 0 auto;
+        }
+        .cut-line {
+          display: none;
+        }
+        .sticker {
+          border: 2px solid #000 !important;
+          color: #000 !important;
+          background: #fff !important;
+          box-shadow: none !important;
+        }
+        .sticker,
+        .sticker * {
+          color: #000 !important;
+        }
+      }
+
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin: 0 0 8px 0;
+        color: var(--text-primary);
+      }
+
+      .subtitle {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 24px;
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+
+      .card-title {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 16px;
+      }
+
+      .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: flex-end;
+      }
+
+      .field {
+        flex: 1;
+        min-width: 120px;
+      }
+
+      .field label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+      }
+
+      input[type='number'] {
+        width: 100%;
+        padding: 12px 14px;
+        font-family: inherit;
+        font-size: 1rem;
+        background: var(--bg-dark);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+      }
+
+      input[type='number']:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+      }
+
+      .sticker-container {
+        margin-top: 24px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .sticker-wrapper {
+        position: relative;
+      }
+
+      .cut-line {
+        display: none;
+        position: absolute;
+        inset: -8px;
+        border: 2px dashed #94a3b8;
+        border-radius: 4px;
+        pointer-events: none;
+      }
+
+      .sticker {
+        width: 160px;
+        padding: 12px;
+        background: #fff;
+        color: #000;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+      }
+
+      .sticker .sticker-title {
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin: 0 0 8px 0;
+        color: #000;
+        border-bottom: 2px solid #000;
+        padding-bottom: 4px;
+      }
+
+      .sticker-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        font-size: 0.5rem;
+        color: #000;
+      }
+
+      .sticker-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .sticker-label {
+        color: #000;
+        font-weight: 500;
+      }
+
+      .sticker-value {
+        color: #000;
+        font-weight: 600;
+      }
+
+      .sticker-footer {
+        margin-top: 7px;
+        padding-top: 5px;
+        border-top: 1px solid #000;
+        font-size: 0.375rem;
+        color: #000;
+        font-weight: 400;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 24px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: none;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+      }
+
+      .btn-primary {
+        background: linear-gradient(180deg, var(--accent) 0%, #0ea5e9 100%);
+        color: #0f172a;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+        color: #0f172a;
+      }
+
+      .btn-primary:active {
+        transform: scale(0.98);
+      }
+
+      .actions {
+        margin-top: 20px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .hint {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="no-print">Oil Change Sticker Maker</h1>
+      <p class="subtitle no-print">
+        Enter your current mileage. Adjust options if needed, then print and cut
+        along the outline.
+      </p>
+
+      <div class="card no-print">
+        <div class="card-title">Current mileage</div>
+        <div class="form-row">
+          <div class="field" style="max-width: 180px">
+            <label for="mileage">Mileage at change</label>
+            <input
+              type="number"
+              id="mileage"
+              name="mileage"
+              min="0"
+              step="1"
+              placeholder="e.g. 45000"
+              required
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="card-title">Next change</div>
+        <div class="form-row">
+          <div class="field">
+            <label for="miles">Miles until next change</label>
+            <input type="number" id="miles" name="miles" min="1" value="5000" />
+          </div>
+          <div class="field">
+            <label for="months">Months until next change</label>
+            <input type="number" id="months" name="months" min="1" value="6" />
+          </div>
+        </div>
+        <p class="hint">
+          Common defaults: 5,000 miles / 6 months (synthetic). Use 3,000 / 3 for
+          conventional oil.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title no-print">Sticker preview</div>
+        <div class="sticker-container">
+          <div class="sticker-wrapper">
+            <div class="cut-line" aria-hidden="true"></div>
+            <div class="sticker" id="sticker">
+              <div class="sticker-title">Next oil change</div>
+              <div class="sticker-row">
+                <span class="sticker-label">Mileage:</span>
+                <span class="sticker-value" id="out-mileage">—</span>
+              </div>
+              <div class="sticker-row">
+                <span class="sticker-label">Date:</span>
+                <span class="sticker-value" id="out-date">—</span>
+              </div>
+              <div class="sticker-footer" id="out-last-change">
+                Last change: — / —
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="actions no-print">
+          <button type="button" class="btn btn-primary" id="printBtn">
+            Print sticker
+          </button>
+        </div>
+        <p class="hint no-print">
+          Print this page, then cut along the sticker border and tape to your
+          windshield.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const mileageInput = document.getElementById('mileage');
+      const milesInput = document.getElementById('miles');
+      const monthsInput = document.getElementById('months');
+      const outMileage = document.getElementById('out-mileage');
+      const outDate = document.getElementById('out-date');
+      const outLastChange = document.getElementById('out-last-change');
+      const printBtn = document.getElementById('printBtn');
+
+      function formatNumber(n) {
+        return n.toLocaleString();
+      }
+
+      function addMonths(date, months) {
+        const d = new Date(date);
+        d.setMonth(d.getMonth() + months);
+        return d;
+      }
+
+      function formatDate(date) {
+        return date.toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+        });
+      }
+
+      function updateSticker() {
+        const mileage = parseInt(mileageInput.value, 10) || 0;
+        const miles = parseInt(milesInput.value, 10) || 5000;
+        const months = parseInt(monthsInput.value, 10) || 6;
+
+        const nextMileage = mileage + miles;
+        const nextDate = addMonths(new Date(), months);
+
+        const mileageStr = mileage ? formatNumber(nextMileage) : '—';
+        const dateStr = mileage ? formatDate(nextDate) : '—';
+        const lastMileageStr = mileage ? formatNumber(mileage) : '—';
+        const lastDateStr = mileage ? formatDate(new Date()) : '—';
+
+        outMileage.textContent = mileageStr;
+        outDate.textContent = dateStr;
+        outLastChange.textContent = `Last change: ${lastMileageStr} mi / ${lastDateStr}`;
+      }
+
+      mileageInput.addEventListener('input', updateSticker);
+      mileageInput.addEventListener('change', updateSticker);
+      milesInput.addEventListener('input', updateSticker);
+      monthsInput.addEventListener('input', updateSticker);
+
+      printBtn.addEventListener('click', () => {
+        updateSticker();
+        window.print();
+      });
+
+      updateSticker();
+    </script>
+  </body>
+</html>
