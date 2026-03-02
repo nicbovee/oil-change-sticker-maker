@@ -41,9 +41,14 @@
       }
 
       @media print {
+        @page {
+          size: auto;
+          margin: 0.5in;
+        }
         body {
           background: #fff !important;
           padding: 0 !important;
+          margin: 0 !important;
         }
         .no-print {
           display: none !important;
@@ -53,6 +58,8 @@
           background: transparent !important;
           border: none !important;
           box-shadow: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
         }
         .sticker-container {
           box-shadow: none !important;
@@ -60,7 +67,7 @@
           max-width: none !important;
           margin: 0 !important;
           padding: 0 !important;
-          min-height: 100vh;
+          min-height: 0 !important;
           align-items: center;
         }
         .sticker-wrapper {
@@ -74,6 +81,7 @@
           color: #000 !important;
           background: #fff !important;
           box-shadow: none !important;
+          page-break-inside: avoid;
         }
         .sticker,
         .sticker * {
